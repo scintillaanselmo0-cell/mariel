@@ -46,6 +46,15 @@ const MARIEL = {
       facebook: "",
       tiktok: "",
       thefork: "https://www.thefork.it/ristorante/mariel-r871981"
+    },
+    // ---- VIDEO DI SFONDO DELL'HERO ----------------------------------------
+    // Metti il file in assets/media/ e scrivi qui il percorso. Se vuoto, l'hero
+    // resta con lo sfondo grafico attuale (fallback automatico).
+    // Consiglio: video muto, orizzontale, 8–15s, ~1080p, compresso (<4–5 MB).
+    media: {
+      heroVideo: "assets/media/hero-bg.mp4",   // "" per disattivare
+      heroVideoWebm: "assets/media/hero-bg.webm", // facoltativo (lascia pure "")
+      heroPoster: "assets/img/hero-poster.webp"
     }
   },
 

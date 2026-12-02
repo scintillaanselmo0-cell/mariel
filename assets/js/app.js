@@ -78,6 +78,28 @@
       : (st.nextOpen ? ("Chiuso · apre " + st.nextDay + " alle " + st.nextOpen) : "Chiuso ora");
   }
 
+  function renderHeroVideo() {
+    var m = B.media || {};
+    if (!m.heroVideo) return;                       // nessun video impostato → resta lo sfondo grafico
+    var hero = document.getElementById("heroSection");
+    var vid = document.getElementById("heroVideo");
+    if (!hero || !vid) return;
+    if (m.heroPoster) vid.setAttribute("poster", m.heroPoster);
+    // rispetta le preferenze dell'utente: niente video pesante se non gradito
+    var conn = navigator.connection || {};
+    var saveData = !!conn.saveData;
+    var slow = /2g/.test(conn.effectiveType || "");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (saveData || slow || reduce) return;         // fallback grafico
+    // sorgenti (webm prima, poi mp4)
+    if (m.heroVideoWebm) { var sW = document.createElement("source"); sW.src = m.heroVideoWebm; sW.type = "video/webm"; vid.appendChild(sW); }
+    var sM = document.createElement("source"); sM.src = m.heroVideo; sM.type = "video/mp4"; vid.appendChild(sM);
+    vid.addEventListener("loadeddata", function () { hero.classList.add("has-video"); vid.play().catch(function(){}); });
+    vid.addEventListener("error", function () { hero.classList.remove("has-video"); }); // file assente → fallback
+    vid.preload = "auto";
+    vid.load();
+  }
+
   function renderPromo() {
     if (!D.promo || !D.promo.active) return;
     var band = $("#promoBand");
@@ -331,6 +353,7 @@
     document.title = B.name + " · " + B.tagline + " — " + B.city + " | Burger, Grill & Cocktail Bar";
     renderHeader();
     renderHero();
+    renderHeroVideo();
     renderPromo();
     renderSignature();
     renderMenu();
